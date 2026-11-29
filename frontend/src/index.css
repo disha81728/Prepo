@@ -1,0 +1,518 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --midnight-canvas: #13111c;
+  --platform-white: #f7f7f8;
+  --mist-gray: #a1a0ab;
+  --deploy-violet: #553f83;
+  --lilac-signal: #a78bfa;
+  --night-navy: #1b2132;
+  --pine-slate: #1f2b2e;
+  --plum-dusk: #251823;
+  --carriage-panel: #1c1a28;
+  --console-black: #0b0b0f;
+  --track-gray: #6b7280;
+  --signal-green: #42946e;
+  --ember-peach: #eab38a;
+  --hairline: rgba(255, 255, 255, 0.1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--midnight-canvas);
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--midnight-canvas);
+  color: var(--platform-white);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  background-color: var(--midnight-canvas);
+}
+
+/* ─── Custom Scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #13111c;
+}
+::-webkit-scrollbar-thumb {
+  background: #2f2a42;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--deploy-violet);
+}
+
+/* ─── Station Typography Helpers ────────────────────────────── */
+.font-hero-serif {
+  font-family: 'IBM Plex Serif', Georgia, serif;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -1.96px;
+  color: #ffffff;
+}
+
+.font-chapter-serif {
+  font-family: 'IBM Plex Serif', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.33;
+  letter-spacing: -0.72px;
+  color: #ffffff;
+}
+
+.font-trust-serif {
+  font-family: 'IBM Plex Serif', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+  color: #ffffff;
+}
+
+.font-station-tight {
+  font-family: 'Inter Tight', 'Inter', sans-serif;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+  color: #ffffff;
+}
+
+/* ─── Carriage Panels & Console Windows ─────────────────────── */
+.carriage-panel {
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.carriage-navy {
+  background-color: #1b2132;
+}
+
+.carriage-pine {
+  background-color: #1f2b2e;
+}
+
+.carriage-plum {
+  background-color: #251823;
+}
+
+.carriage-card {
+  background-color: #1c1a28;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.carriage-card-hover:hover {
+  border-color: rgba(167, 139, 250, 0.35);
+  background-color: #211f30;
+}
+
+.glass-card,
+.glass-card-static {
+  background-color: #1c1a28;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.console-window {
+  background-color: #0b0b0f;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.console-grid {
+  background-color: #0b0b0f;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* ─── Railway Buttons ───────────────────────────────────────── */
+.btn-deploy-violet {
+  background-color: #553f83;
+  color: #f7f7f8;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-deploy-violet:hover:not(:disabled) {
+  background-color: #624a94;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.btn-smoked-glass {
+  background-color: rgba(0, 0, 0, 0.35);
+  color: #f7f7f8;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-smoked-glass:hover:not(:disabled) {
+  background-color: rgba(0, 0, 0, 0.55);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.btn-frosted-ghost {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #f7f7f8;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  height: 44px;
+  padding: 10px 16px;
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-frosted-ghost:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.btn-all-aboard {
+  background: radial-gradient(73.46% 138.39% at 50.21% 0%, #aa0aaa 50%, #6d1dbd 75.47%, #381dbd 100%);
+  border: 1px solid rgb(160, 95, 207);
+  border-radius: 28px;
+  color: #f7f7f8;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  height: 56px;
+  padding: 12px 24px;
+  box-shadow: 0 0 6px rgba(180, 40, 180, 0.25), 0 0 16px rgba(102, 43, 223, 0.25);
+  transition: filter 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-all-aboard:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+/* Keep legacy class aliases cleanly styled in Railway tokens */
+.btn-primary,
+.btn-gradient {
+  background-color: #553f83;
+  color: #f7f7f8;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.btn-primary:hover:not(:disabled),
+.btn-gradient:hover:not(:disabled) {
+  background-color: #624a94;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #f7f7f8;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.btn-secondary:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* ─── Chapter Tag Pills ─────────────────────────────────────── */
+.chapter-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.07px;
+}
+
+.chapter-tag-neutral {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #f7f7f8;
+}
+
+.chapter-tag-green {
+  background-color: rgba(66, 148, 110, 0.1);
+  color: #42946e;
+}
+
+.chapter-tag-peach {
+  background-color: rgba(237, 133, 47, 0.12);
+  color: #eab38a;
+}
+
+.chapter-tag-violet {
+  background-color: rgba(167, 139, 250, 0.12);
+  color: #a78bfa;
+}
+
+/* ─── Split-Flap Tile ───────────────────────────────────────── */
+.split-flap-tile {
+  position: relative;
+  width: 44px;
+  height: 58px;
+  background-color: #0b0b0f;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.086);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', 'JetBrains Mono', Consolas, monospace;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+  overflow: hidden;
+  transition: transform 0.3s linear;
+}
+
+.split-flap-tile::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.086);
+}
+
+/* ─── Code Editor & Console Output ──────────────────────────── */
+.code-editor-container {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: #0b0b0f;
+}
+
+.code-output {
+  background-color: #0b0b0f;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 12px;
+  font-family: ui-monospace, 'JetBrains Mono', Consolas, monospace;
+  font-size: 12.5px;
+  color: #42946e;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+/* ─── Progress Bars ─────────────────────────────────────────── */
+.progress-bar-track {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+  height: 6px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: #553f83;
+  transition: width 0.7s ease;
+}
+
+/* ─── Difficulty & Category Badges ──────────────────────────── */
+.badge-easy   { background: rgba(66, 148, 110, 0.12); color: #42946e; border: 1px solid rgba(66, 148, 110, 0.28); }
+.badge-medium { background: rgba(237, 133, 47, 0.12); color: #eab38a; border: 1px solid rgba(237, 133, 47, 0.28); }
+.badge-hard   { background: rgba(239, 68, 68, 0.12);  color: #f87171; border: 1px solid rgba(239, 68, 68, 0.28); }
+
+.cat-dsa      { background: rgba(167, 139, 250, 0.1); color: #a78bfa; border: 1px solid rgba(167, 139, 250, 0.24); }
+.cat-sql      { background: rgba(66, 148, 110, 0.1);  color: #42946e; border: 1px solid rgba(66, 148, 110, 0.24); }
+.cat-python   { background: rgba(255, 255, 255, 0.08); color: #f7f7f8; border: 1px solid rgba(255, 255, 255, 0.14); }
+.cat-logic    { background: rgba(237, 133, 47, 0.12); color: #eab38a; border: 1px solid rgba(237, 133, 47, 0.25); }
+.cat-core     { background: rgba(255, 255, 255, 0.08); color: #a1a0ab; border: 1px solid rgba(255, 255, 255, 0.14); }
+.cat-cjava    { background: rgba(237, 133, 47, 0.12); color: #eab38a; border: 1px solid rgba(237, 133, 47, 0.25); }
+.cat-aptitude { background: rgba(66, 148, 110, 0.1);  color: #42946e; border: 1px solid rgba(66, 148, 110, 0.24); }
+.cat-hr       { background: rgba(167, 139, 250, 0.1); color: #a78bfa; border: 1px solid rgba(167, 139, 250, 0.24); }
+
+/* ─── Hint Speech Bubble ────────────────────────────────────── */
+.speech-bubble {
+  background-color: #1c1a28;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+/* ─── MCQ Options ───────────────────────────────────────────── */
+.mcq-option {
+  background-color: #0b0b0f;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mcq-option:hover {
+  background-color: #161422;
+  border-color: rgba(167, 139, 250, 0.4);
+}
+
+.mcq-option.selected {
+  background-color: rgba(85, 63, 131, 0.25);
+  border-color: #a78bfa;
+}
+
+.mcq-option.correct {
+  background-color: rgba(66, 148, 110, 0.15);
+  border-color: #42946e;
+}
+
+.mcq-option.wrong {
+  background-color: rgba(239, 68, 68, 0.12);
+  border-color: #ef4444;
+}
+
+/* ─── Inputs & Selects ──────────────────────────────────────── */
+.input-glass {
+  background-color: #0b0b0f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: #f7f7f8;
+  padding: 10px 14px;
+  font-family: 'Inter', sans-serif;
+  transition: border-color 0.2s ease;
+  outline: none;
+  width: 100%;
+}
+
+.input-glass::placeholder {
+  color: #6b7280;
+}
+
+.input-glass:focus {
+  border-color: #a78bfa;
+}
+
+.select-glass {
+  background-color: #0b0b0f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: #f7f7f8;
+  padding: 8px 12px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.select-glass:focus {
+  border-color: #a78bfa;
+}
+
+.select-glass option {
+  background-color: #13111c;
+  color: #f7f7f8;
+}
+
+/* ─── Toggle Switch ─────────────────────────────────────────── */
+.toggle-track {
+  width: 46px;
+  height: 24px;
+  background-color: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.2s ease;
+}
+
+.toggle-track.active {
+  background-color: #553f83;
+}
+
+.toggle-thumb {
+  width: 18px;
+  height: 18px;
+  background-color: #f7f7f8;
+  border-radius: 50%;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  transition: left 0.2s ease;
+}
+
+.toggle-track.active .toggle-thumb {
+  left: 25px;
+}
+
+/* ─── Heatmap & Spinner ─────────────────────────────────────── */
+.heatmap-cell {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  transition: transform 0.15s ease;
+  cursor: pointer;
+}
+
+.heatmap-cell:hover {
+  transform: scale(1.3);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  border: 2px solid rgba(167, 139, 250, 0.2);
+  border-top-color: #a78bfa;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.spinner-sm {
+  width: 18px;
+  height: 18px;
+  border-width: 2px;
+}
+
+.spinner-lg {
+  width: 48px;
+  height: 48px;
+  border-width: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 2px;
+}

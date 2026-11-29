@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Build artifacts
+frontend/dist/
+dist/
+build/
+
+# Local secrets & database
+.env
+backend/.env
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

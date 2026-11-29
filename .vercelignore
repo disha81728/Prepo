@@ -8,9 +8,9 @@ backend/*.db-shm
 backend/*.db-wal
 .git/
 .vercel/
-.streamlit/
-streamlit_app.py
-requirements.txt
+/.streamlit/
+/streamlit_app.py
+/requirements.txt
 .env
 .env.*
 *.log

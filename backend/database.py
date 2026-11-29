@@ -5,6 +5,7 @@ SQLite backend with all required tables
 
 import os
 import json
+import threading
 from datetime import datetime, date
 
 from sqlalchemy import (
@@ -19,8 +20,14 @@ from sqlalchemy.engine import Engine
 # ---------------------------------------------------------------------------
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_SQLITE_URL = f"sqlite:///{os.path.join(BASE_DIR, 'placement_prep.db')}"
-DATABASE_URL = os.getenv("DATABASE_URL", "").strip() or DEFAULT_SQLITE_URL
+_IS_VERCEL = bool(os.getenv("VERCEL") or os.getenv("VERCEL_ENV"))
+_SQLITE_FILE = "/tmp/placement_prep.db" if _IS_VERCEL else os.path.join(BASE_DIR, "placement_prep.db")
+DEFAULT_SQLITE_URL = f"sqlite:///{_SQLITE_FILE}"
+DATABASE_URL = (
+    os.getenv("DATABASE_URL", "").strip()
+    or os.getenv("POSTGRES_URL", "").strip()
+    or DEFAULT_SQLITE_URL
+)
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
 
@@ -178,8 +185,25 @@ class CustomQuestion(Base):
 # Utility: Dependency for FastAPI routes
 # ---------------------------------------------------------------------------
 
+_init_lock = threading.Lock()
+_db_initialized = False
+
+
+def _ensure_initialized():
+    global _db_initialized
+    if _db_initialized:
+        return
+    with _init_lock:
+        if _db_initialized:
+            return
+        create_all_tables()
+        init_default_data()
+        _db_initialized = True
+
+
 def get_db():
     """FastAPI dependency — yields a DB session and closes it after use."""
+    _ensure_initialized()
     db = SessionLocal()
     try:
         yield db

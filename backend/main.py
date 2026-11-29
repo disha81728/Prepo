@@ -106,7 +106,8 @@ app.add_middleware(
 async def on_startup():
     create_all_tables()
     init_default_data()
-    scheduler.start_scheduler()
+    if not (os.getenv("VERCEL") or os.getenv("VERCEL_ENV")):
+        scheduler.start_scheduler()
 
 
 @app.on_event("shutdown")
@@ -1229,13 +1230,14 @@ async def reset_progress(payload: ResetRequest, db: Session = Depends(get_db)):
     return {"success": True}
 
 
+_IS_VERCEL = bool(os.getenv("VERCEL") or os.getenv("VERCEL_ENV"))
 _FRONTEND_DIST = Path(__file__).resolve().parent.parent / "frontend" / "dist"
 _INDEX_HTML = _FRONTEND_DIST / "index.html"
 _ASSETS_DIR = _FRONTEND_DIST / "assets"
 
 app.include_router(api, prefix="/api")
 
-if _INDEX_HTML.exists():
+if _INDEX_HTML.exists() and not _IS_VERCEL:
     if _ASSETS_DIR.exists():
         app.mount("/assets", StaticFiles(directory=str(_ASSETS_DIR)), name="assets")
 
@@ -1245,7 +1247,7 @@ if _INDEX_HTML.exists():
 
 app.include_router(api)
 
-if _INDEX_HTML.exists():
+if _INDEX_HTML.exists() and not _IS_VERCEL:
     @app.get("/{full_path:path}", include_in_schema=False)
     async def serve_spa_fallback(full_path: str):
         candidate = (_FRONTEND_DIST / full_path).resolve()

@@ -21,7 +21,8 @@ from sqlalchemy.engine import Engine
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 _IS_VERCEL = bool(os.getenv("VERCEL") or os.getenv("VERCEL_ENV"))
-_SQLITE_FILE = "/tmp/placement_prep.db" if _IS_VERCEL else os.path.join(BASE_DIR, "placement_prep.db")
+_READONLY_BASE = not os.access(BASE_DIR, os.W_OK)
+_SQLITE_FILE = "/tmp/placement_prep.db" if (_IS_VERCEL or _READONLY_BASE) else os.path.join(BASE_DIR, "placement_prep.db")
 DEFAULT_SQLITE_URL = f"sqlite:///{_SQLITE_FILE}"
 DATABASE_URL = (
     os.getenv("DATABASE_URL", "").strip()
